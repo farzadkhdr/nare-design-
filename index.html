@@ -35,20 +35,71 @@
 
   .avatar-wrap {
     position: relative;
-    width: 190px;
-    height: 190px;
+    width: 200px;
+    height: 200px;
     margin: 0 auto 16px;
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
+  /* ===== هەڵمی جوان لە دواوەی وێنەکە ===== */
+  .avatar-steam {
+    position: absolute;
+    inset: -30px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 60%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.08) 30%, transparent 70%);
+    filter: blur(22px);
+    opacity: 0.8;
+    animation: steamRise 5s ease-in-out infinite;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .avatar-steam::before,
+  .avatar-steam::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, transparent 70%);
+    filter: blur(18px);
+    animation: steamRise 6s ease-in-out infinite;
+  }
+  .avatar-steam::before {
+    inset: -10px 10px -10px 10px;
+    animation-delay: -2s;
+  }
+  .avatar-steam::after {
+    inset: -20px 0 -20px 0;
+    animation-delay: -4s;
+  }
+  @keyframes steamRise {
+    0%   { transform: translateY(0) scale(1); opacity: 0.75; }
+    50%  { transform: translateY(-8px) scale(1.06); opacity: 0.45; }
+    100% { transform: translateY(0) scale(1); opacity: 0.75; }
+  }
+
+  /* ===== جوڵەی کەم بۆ وێنەی پرۆفایل ===== */
+  .avatar-float {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: floatY 4s ease-in-out infinite;
+  }
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+  }
+
   /* ===== شێوەکانی چوارچێوەی وێنەی پرۆفایل ===== */
-  /* شێوەی 1: گەردەلولی ڕەنگاوڕەنگ */
+  /* شێوەی 1: گەردەلولی ڕەنگاوڕەنگ (ڕەنگەکە دەگۆڕێت) */
   .avatar-wrap.style-glow .avatar-glow {
     position: absolute; inset: -16px; border-radius: 50%;
     background: conic-gradient(from 0deg, #ff758f, #9d4edd, #ffd166, #06d6a0, #ff758f);
-    filter: blur(20px); opacity: 0.85; animation: spin 6s linear infinite; z-index: 0;
+    filter: blur(20px); opacity: 0.85;
+    animation: spin 6s linear infinite, colorShift 8s ease-in-out infinite;
+    z-index: 0;
   }
   .avatar-wrap.style-glow .avatar-ring {
     position: absolute; inset: -7px; border-radius: 50%;
@@ -56,11 +107,13 @@
     z-index: 1; animation: spin 8s linear infinite reverse;
   }
 
-  /* شێوەی 2: بازنەی ئاگرین */
+  /* شێوەی 2: ئاگرین */
   .avatar-wrap.style-fire .avatar-glow {
     position: absolute; inset: -12px; border-radius: 50%;
     background: conic-gradient(from 0deg, #ff0000, #ff8c00, #ffd700, #ff4500, #ff0000);
-    filter: blur(16px); opacity: 0.9; animation: spin 4s linear infinite; z-index: 0;
+    filter: blur(16px); opacity: 0.9;
+    animation: spin 4s linear infinite, colorShift 5s ease-in-out infinite;
+    z-index: 0;
   }
   .avatar-wrap.style-fire .avatar-ring {
     position: absolute; inset: -8px; border-radius: 50%;
@@ -72,7 +125,9 @@
   .avatar-wrap.style-water .avatar-glow {
     position: absolute; inset: -14px; border-radius: 50%;
     background: conic-gradient(from 0deg, #00c6ff, #0072ff, #00c6ff);
-    filter: blur(18px); opacity: 0.85; animation: spin 5s linear infinite; z-index: 0;
+    filter: blur(18px); opacity: 0.85;
+    animation: spin 5s linear infinite, colorShift 9s ease-in-out infinite;
+    z-index: 0;
   }
   .avatar-wrap.style-water .avatar-ring {
     position: absolute; inset: -7px; border-radius: 50%;
@@ -84,7 +139,9 @@
   .avatar-wrap.style-nature .avatar-glow {
     position: absolute; inset: -14px; border-radius: 50%;
     background: conic-gradient(from 0deg, #06d6a0, #118ab2, #06d6a0);
-    filter: blur(18px); opacity: 0.85; animation: spin 6s linear infinite; z-index: 0;
+    filter: blur(18px); opacity: 0.85;
+    animation: spin 6s linear infinite, colorShift 7s ease-in-out infinite;
+    z-index: 0;
   }
   .avatar-wrap.style-nature .avatar-ring {
     position: absolute; inset: -7px; border-radius: 50%;
@@ -96,7 +153,9 @@
   .avatar-wrap.style-gold .avatar-glow {
     position: absolute; inset: -14px; border-radius: 50%;
     background: conic-gradient(from 0deg, #ffd700, #ffb347, #ffd700);
-    filter: blur(18px); opacity: 0.9; animation: spin 5s linear infinite; z-index: 0;
+    filter: blur(18px); opacity: 0.9;
+    animation: spin 5s linear infinite, colorShift 6s ease-in-out infinite;
+    z-index: 0;
   }
   .avatar-wrap.style-gold .avatar-ring {
     position: absolute; inset: -7px; border-radius: 50%;
@@ -104,10 +163,12 @@
     z-index: 1; animation: spin 7s linear infinite reverse;
   }
 
-  /* شێوەی 6: نەرم (بێ خڕ) */
+  /* شێوەی 6: نەرم */
   .avatar-wrap.style-soft .avatar-glow {
     position: absolute; inset: -8px; border-radius: 50%;
-    background: rgba(255,255,255,0.15); filter: blur(10px); opacity: 0.6; z-index: 0;
+    background: rgba(255,255,255,0.15); filter: blur(10px); opacity: 0.6;
+    animation: colorShift 8s ease-in-out infinite;
+    z-index: 0;
   }
   .avatar-wrap.style-soft .avatar-ring {
     position: absolute; inset: -4px; border-radius: 50%;
@@ -118,7 +179,9 @@
   .avatar-wrap.style-double .avatar-glow {
     position: absolute; inset: -18px; border-radius: 50%;
     background: conic-gradient(from 0deg, #ff758f, #9d4edd, #ff758f);
-    filter: blur(20px); opacity: 0.7; animation: spin 8s linear infinite; z-index: 0;
+    filter: blur(20px); opacity: 0.7;
+    animation: spin 8s linear infinite, colorShift 9s ease-in-out infinite;
+    z-index: 0;
   }
   .avatar-wrap.style-double .avatar-ring {
     position: absolute; inset: -8px; border-radius: 50%;
@@ -135,7 +198,9 @@
   .avatar-wrap.style-star .avatar-glow {
     position: absolute; inset: -16px; border-radius: 50%;
     background: conic-gradient(from 0deg, #ff758f, #ffd166, #9d4edd, #06d6a0, #ff758f);
-    filter: blur(22px); opacity: 0.85; animation: spin 3s linear infinite; z-index: 0;
+    filter: blur(22px); opacity: 0.85;
+    animation: spin 3s linear infinite, colorShift 4s ease-in-out infinite;
+    z-index: 0;
   }
   .avatar-wrap.style-star .avatar-ring {
     position: absolute; inset: -9px; border-radius: 50%;
@@ -144,6 +209,11 @@
   }
 
   @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes colorShift {
+    0%   { filter: blur(20px) hue-rotate(0deg); }
+    50%  { filter: blur(20px) hue-rotate(90deg); }
+    100% { filter: blur(20px) hue-rotate(0deg); }
+  }
 
   .avatar {
     position: relative;
@@ -256,10 +326,13 @@
     <section id="contact" class="tab active">
       <div class="profile">
         <div class="avatar-wrap style-glow" id="avatarWrap">
+          <div class="avatar-steam"></div>
           <div class="avatar-glow"></div>
           <div class="avatar-ring"></div>
           <div class="avatar-ring2" style="display:none"></div>
-          <img class="avatar" id="profileAvatar" src="https://raw.githubusercontent.com/farzadkhdr/nare-design-/main/7260445D-B22B-4AB3-ABEA-85E97D5631BF.jpeg">
+          <div class="avatar-float">
+            <img class="avatar" id="profileAvatar" src="https://raw.githubusercontent.com/farzadkhdr/nare-design-/main/7260445D-B22B-4AB3-ABEA-85E97D5631BF.jpeg">
+          </div>
         </div>
         <h1 id="profileName">Nare Design</h1>
         <p id="profileBio">دیزاینی تایبەت بۆ بوک و زاوا 💍</p>
