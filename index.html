@@ -27,8 +27,7 @@
   .link-card { display:flex; align-items:center; gap:12px; background:rgba(255,255,255,0.09); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.15); padding:10px 14px; border-radius:16px; color:#fff; text-decoration:none; margin-bottom:12px; position:relative; transition:.25s; }
   .link-card:hover { transform:translateY(-2px); border-color:#ff758f; }
   .link-card img { width:40px; height:40px; border-radius:10px; object-fit:cover; }
-  .link-card span { flex:1; font-weight:700; }
-  .link-card .txt { flex:1; }
+  .link-card .txt { flex:1; font-weight:700; }
 
   .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
   .work { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.14); border-radius:16px; overflow:hidden; position:relative; text-align:center; }
@@ -54,20 +53,41 @@
   .row button { flex:1; padding:8px; border-radius:10px; border:none; background:rgba(255,255,255,0.1); color:#fff; cursor:pointer; }
   .row button.active { background:#e0aaff; color:#110820; font-weight:700; }
 
-  /* ئایکۆنی سۆشیال میدیا */
-  .social-icons { display:flex; gap:10px; margin-bottom:12px; }
-  .social-icons button { flex:1; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.06); color:#fff; cursor:pointer; font-size:13px; }
+  .social-icons { display:flex; gap:8px; margin-bottom:12px; }
+  .social-icons button { flex:1; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.06); color:#fff; cursor:pointer; font-size:12px; }
   .social-icons button.active { background:linear-gradient(45deg,#ff758f,#9d4edd); border-color:transparent; font-weight:700; }
 
-  /* شێوەی باکگراوند */
   .bg-styles { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
-  .bg-styles button { padding:10px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.06); color:#fff; cursor:pointer; font-size:12px; }
+  .bg-styles button { padding:8px 12px; border-radius:12px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.06); color:#fff; cursor:pointer; font-size:12px; }
   .bg-styles button.active { background:linear-gradient(45deg,#ff758f,#9d4edd); border-color:transparent; font-weight:700; }
 
-  /* پیشاندانی ڕەنگ */
   .color-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
-  .color-row button { width:34px; height:34px; border-radius:50%; border:2px solid rgba(255,255,255,0.3); cursor:pointer; }
+  .color-row button { width:32px; height:32px; border-radius:50%; border:2px solid rgba(255,255,255,0.3); cursor:pointer; }
   .color-row button.active { border-color:#fff; box-shadow:0 0 10px rgba(255,255,255,0.6); }
+
+  /* ئەدمین: لیستی جیا */
+  .admin-list { display:none; }
+  body.admin .admin-list { display:block; }
+
+  /* دوگمەی گەڕانەوە */
+  .back-btn { display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); color:#fff; padding:8px 16px; border-radius:20px; cursor:pointer; font-size:13px; margin-bottom:16px; }
+  .back-btn:hover { background:rgba(255,255,255,0.2); }
+
+  /* بەشی ئەدمین */
+  .admin-section { display:none; }
+  .admin-section.active { display:block; }
+
+  .admin-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+  .admin-header h2 { color:#e0aaff; font-size:1.1rem; }
+
+  .item-row { display:flex; align-items:center; gap:10px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:10px; margin-bottom:10px; }
+  .item-row img { width:44px; height:44px; border-radius:10px; object-fit:cover; }
+  .item-row .info { flex:1; font-size:13px; }
+  .item-row .info b { display:block; }
+  .item-row .info small { opacity:.7; font-size:11px; }
+  .item-row .del-btn { background:#e63946; color:#fff; border:none; width:28px; height:28px; border-radius:50%; cursor:pointer; }
+
+  .add-btn { width:100%; padding:11px; border:none; border-radius:12px; background:linear-gradient(45deg,#06d6a0,#118ab2); color:#fff; font-weight:700; cursor:pointer; margin-bottom:16px; }
 </style>
 </head>
 <body>
@@ -80,24 +100,60 @@
 </header>
 
 <div class="wrap">
-  <section id="contact" class="tab active">
-    <div class="profile">
-      <img class="avatar" src="https://raw.githubusercontent.com/farzadkhdr/nare-design-/main/7260445D-B22B-4AB3-ABEA-85E97D5631BF.jpeg">
-      <h1>Nare Design</h1>
-      <p>دیزاینی تایبەت بۆ بوک و زاوا 💍</p>
-    </div>
-    <div id="linksList"></div>
-  </section>
 
-  <section id="works" class="tab">
-    <h2 style="text-align:center; margin-bottom:16px; color:#e0aaff;">نمونەی کارەکانمان 🎨</h2>
-    <div class="grid" id="worksList"></div>
-  </section>
+  <!-- ===== بەشی سەرەکی (بۆ هەمووان) ===== -->
+  <div id="mainView">
+    <section id="contact" class="tab active">
+      <div class="profile">
+        <img class="avatar" src="https://raw.githubusercontent.com/farzadkhdr/nare-design-/main/7260445D-B22B-4AB3-ABEA-85E97D5631BF.jpeg">
+        <h1>Nare Design</h1>
+        <p>دیزاینی تایبەت بۆ بوک و زاوا 💍</p>
+      </div>
+      <div id="linksList"></div>
+    </section>
+
+    <section id="works" class="tab">
+      <h2 style="text-align:center; margin-bottom:16px; color:#e0aaff;">نمونەی کارەکانمان 🎨</h2>
+      <div class="grid" id="worksList"></div>
+    </section>
+  </div>
+
+  <!-- ===== بەشی ئەدمین (تەنها بۆ خۆت) ===== -->
+  <div id="adminView" style="display:none">
+
+    <!-- لیستی لینکەکان -->
+    <div id="adminLinks" class="admin-section active">
+      <div class="admin-header">
+        <h2>📱 لیستی لینکەکان</h2>
+        <button class="back-btn" onclick="goMain()">→ گەڕانەوە</button>
+      </div>
+      <button class="add-btn" onclick="openLinkForm()">+ زیادکردنی لینکی نوێ</button>
+      <div id="adminLinksList"></div>
+    </div>
+
+    <!-- لیستی کارەکان -->
+    <div id="adminWorks" class="admin-section">
+      <div class="admin-header">
+        <h2>🖼️ لیستی کارەکان</h2>
+        <button class="back-btn" onclick="goMain()">→ گەڕانەوە</button>
+      </div>
+      <button class="add-btn" onclick="openWorkForm()">+ زیادکردنی کاری نوێ</button>
+      <div id="adminWorksList"></div>
+    </div>
+
+  </div>
+
 </div>
 
-<nav>
+<nav id="mainNav">
   <button class="active" onclick="showTab('contact',this)">📱 پەیوەندی کردن</button>
   <button onclick="showTab('works',this)">🖼️ نمونەی کارەکان</button>
+</nav>
+
+<!-- ناڤیگەیشنی ئەدمین (لە خوارەوە) -->
+<nav id="adminNav" style="display:none">
+  <button class="active" onclick="adminNavTab('adminLinks',this)">📱 لینکەکان</button>
+  <button onclick="adminNavTab('adminWorks',this)">🖼️ کارەکان</button>
 </nav>
 
 <!-- مۆداڵی چوونە ژوورەوە -->
@@ -110,61 +166,57 @@
   </div>
 </div>
 
-<!-- پانێڵی ئەدمین -->
-<div class="modal" id="adminModal">
+<!-- مۆداڵی فۆرمی لینک -->
+<div class="modal" id="linkFormModal">
   <div class="box">
-    <div class="row">
-      <button class="active" onclick="adminTab('lForm',this)">+ لینک</button>
-      <button onclick="adminTab('wForm',this)">+ کار</button>
+    <h3 style="margin-bottom:10px;">زیادکردنی لینک</h3>
+    <div class="social-icons">
+      <button class="active" onclick="setSocial('instagram',this)">📷 Instagram</button>
+      <button onclick="setSocial('tiktok',this)">🎵 TikTok</button>
+      <button onclick="setSocial('snapchat',this)">👻 Snapchat</button>
+      <button onclick="setSocial('whatsapp',this)">💬 WhatsApp</button>
     </div>
+    <label>ناوی هەژمار / تایتڵ</label>
+    <input id="lTitle" placeholder="بۆ نموونە: Nare Design">
+    <label>فۆنتی نووسین</label>
+    <select id="lFont">
+      <option value="Vazirmatn">Vazirmatn</option>
+      <option value="Noto Kufi Arabic">Noto Kufi Arabic</option>
+      <option value="Cairo">Cairo</option>
+      <option value="Tajawal">Tajawal</option>
+      <option value="Amiri">Amiri</option>
+      <option value="Changa">Changa</option>
+      <option value="El Messiri">El Messiri</option>
+      <option value="Reem Kufi">Reem Kufi</option>
+      <option value="Lalezar">Lalezar</option>
+      <option value="Markazi Text">Markazi Text</option>
+      <option value="Almarai">Almarai</option>
+    </select>
+    <label>ڕەنگی نووسین</label>
+    <div class="color-row" id="lColorRow"></div>
+    <label>وێنەی ئایکۆن</label>
+    <input type="file" id="lIcon" accept="image/*">
+    <label>لینکی هەژمار</label>
+    <input id="lUrl" placeholder="https://...">
+    <label>شێوەی باکگراوندی لینک</label>
+    <div class="bg-styles" id="lBgRow"></div>
+    <button class="btn-main" onclick="addLink()">زیادکردنی لینک</button>
+    <button class="btn-top" style="width:100%; margin-top:8px;" onclick="closeM('linkFormModal')">داخستن</button>
+  </div>
+</div>
 
-    <!-- فۆرمی لینک -->
-    <div id="lForm">
-      <div class="social-icons">
-        <button class="active" onclick="setSocial('instagram',this)">📷 Instagram</button>
-        <button onclick="setSocial('tiktok',this)">🎵 TikTok</button>
-        <button onclick="setSocial('snapchat',this)">👻 Snapchat</button>
-        <button onclick="setSocial('whatsapp',this)">💬 WhatsApp</button>
-      </div>
-      <label>ناوی هەژمار / تایتڵ</label>
-      <input id="lTitle" placeholder="بۆ نموونە: Nare Design">
-      <label>فۆنتی نووسین</label>
-      <select id="lFont">
-        <option value="Vazirmatn">Vazirmatn</option>
-        <option value="Noto Kufi Arabic">Noto Kufi Arabic</option>
-        <option value="Cairo">Cairo</option>
-        <option value="Tajawal">Tajawal</option>
-        <option value="Amiri">Amiri</option>
-        <option value="Changa">Changa</option>
-        <option value="El Messiri">El Messiri</option>
-        <option value="Reem Kufi">Reem Kufi</option>
-        <option value="Lalezar">Lalezar</option>
-        <option value="Markazi Text">Markazi Text</option>
-        <option value="Almarai">Almarai</option>
-      </select>
-      <label>ڕەنگی نووسین</label>
-      <div class="color-row" id="lColorRow"></div>
-      <label>وێنەی ئایکۆن</label>
-      <input type="file" id="lIcon" accept="image/*">
-      <label>لینکی هەژمار</label>
-      <input id="lUrl" placeholder="https://...">
-      <label>شێوەی باکگراوندی لینک</label>
-      <div class="bg-styles" id="lBgRow"></div>
-      <button class="btn-main" onclick="addLink()">زیادکردنی لینک</button>
-    </div>
-
-    <!-- فۆرمی کار -->
-    <div id="wForm" style="display:none">
-      <label>وێنەی کار</label>
-      <input type="file" id="wImg" accept="image/*">
-      <label>ناوی بابەت</label>
-      <input id="wTitle" placeholder="تایتڵی کارەکە">
-      <label>نرخ (ئارەزوومەندانە)</label>
-      <input id="wPrice" placeholder="نرخ">
-      <button class="btn-main" onclick="addWork()">زیادکردنی کار</button>
-    </div>
-
-    <button class="btn-top" style="width:100%; margin-top:10px;" onclick="closeM('adminModal')">داخستن</button>
+<!-- مۆداڵی فۆرمی کار -->
+<div class="modal" id="workFormModal">
+  <div class="box">
+    <h3 style="margin-bottom:10px;">زیادکردنی کار</h3>
+    <label>وێنەی کار</label>
+    <input type="file" id="wImg" accept="image/*">
+    <label>ناوی بابەت</label>
+    <input id="wTitle" placeholder="تایتڵی کارەکە">
+    <label>نرخ (ئارەزوومەندانە)</label>
+    <input id="wPrice" placeholder="نرخ">
+    <button class="btn-main" onclick="addWork()">زیادکردنی کار</button>
+    <button class="btn-top" style="width:100%; margin-top:8px;" onclick="closeM('workFormModal')">داخستن</button>
   </div>
 </div>
 
@@ -177,7 +229,6 @@ const DB = "https://nare-design-default-rtdb.firebaseio.com";
 const LOGO = "https://raw.githubusercontent.com/farzadkhdr/nare-design-/main/7260445D-B22B-4AB3-ABEA-85E97D5631BF.jpeg";
 let isAdmin = false;
 
-// ڕەنگەکان
 const COLORS = ['#ffffff','#ff758f','#9d4edd','#ffd166','#06d6a0','#118ab2','#e63946','#f4a261','#2a9d8f','#e9c46a'];
 let selectedColor = '#ffffff';
 let selectedBg = 'glass';
@@ -192,7 +243,6 @@ const BG_STYLES = {
   dark: { bg:'rgba(0,0,0,0.5)', border:'1px solid rgba(255,255,255,0.1)', radius:'12px' }
 };
 
-// دروستکردنی ڕەنگەکان
 function buildColors() {
   const row = document.getElementById('lColorRow');
   row.innerHTML = COLORS.map(c => `<button style="background:${c}" class="${c===selectedColor?'active':''}" onclick="pickColor('${c}',this)"></button>`).join('');
@@ -202,8 +252,6 @@ function pickColor(c, btn) {
   btn.parentNode.querySelectorAll('button').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
 }
-
-// دروستکردنی شێوەکان
 function buildBgStyles() {
   const row = document.getElementById('lBgRow');
   const names = { glass:'شووشە', solid:'ڕەش', gradient:'گرادیانت', outline:'چوارچێوە', rounded:'خڕ', dark:'تاریک' };
@@ -223,22 +271,45 @@ function setSocial(s, btn) {
   btn.classList.add('active');
 }
 
+// ===== ناڤیگەیشنی سەرەکی =====
 const showTab = (id, btn) => {
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('#mainView .tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('#mainNav button').forEach(b => b.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   btn.classList.add('active');
 };
 
-const adminTab = (id, btn) => {
-  lForm.style.display = id === 'lForm' ? 'block' : 'none';
-  wForm.style.display = id === 'wForm' ? 'block' : 'none';
-  btn.parentNode.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+// ===== ناڤیگەیشنی ئەدمین =====
+function adminNavTab(id, btn) {
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('#adminNav button').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-};
+}
+
+// ===== گەڕانەوە بۆ سەرەکی =====
+function goMain() {
+  document.getElementById('adminView').style.display = 'none';
+  document.getElementById('mainView').style.display = 'block';
+  document.getElementById('adminNav').style.display = 'none';
+  document.getElementById('mainNav').style.display = 'flex';
+}
+
+function goAdmin() {
+  document.getElementById('mainView').style.display = 'none';
+  document.getElementById('adminView').style.display = 'block';
+  document.getElementById('mainNav').style.display = 'none';
+  document.getElementById('adminNav').style.display = 'flex';
+}
 
 const closeM = id => document.getElementById(id).classList.remove('open');
-const openAuth = () => document.getElementById(isAdmin ? 'adminModal' : 'loginModal').classList.add('open');
+const openAuth = () => {
+  if (isAdmin) { goAdmin(); }
+  else { document.getElementById('loginModal').classList.add('open'); }
+};
+
+function openLinkForm() { document.getElementById('linkFormModal').classList.add('open'); }
+function openWorkForm() { document.getElementById('workFormModal').classList.add('open'); }
 
 function login() {
   if (passInput.value.trim() === "nare0101") {
@@ -246,8 +317,8 @@ function login() {
     document.body.classList.add('admin');
     authBtn.textContent = "⚙️ بەڕێوەبردن";
     closeM('loginModal');
-    adminModal.classList.add('open');
     passInput.value = "";
+    goAdmin();
   } else alert("پاسۆرد هەڵەیە!");
 }
 
@@ -282,6 +353,7 @@ async function addLink() {
   };
   await fetch(`${DB}/links.json`, { method:'POST', body:JSON.stringify(data) });
   lTitle.value = lUrl.value = lIcon.value = "";
+  closeM('linkFormModal');
   load();
 }
 
@@ -290,6 +362,7 @@ async function addWork() {
   const image = await toBase64(wImg.files[0], 650);
   await fetch(`${DB}/works.json`, { method:'POST', body:JSON.stringify({ title:wTitle.value, price:wPrice.value, image }) });
   wTitle.value = wPrice.value = wImg.value = "";
+  closeM('workFormModal');
   load();
 }
 
@@ -310,9 +383,9 @@ async function load() {
     fetch(`${DB}/works.json`).then(r => r.json())
   ]);
 
+  // لیستی سەرەکی (بۆ هەمووان)
   linksList.innerHTML = links ? Object.entries(links).map(([k, v]) => `
     <div style="position:relative">
-      <button class="del" onclick="del('links','${k}')">✕</button>
       <a class="link-card" href="${v.url}" target="_blank" style="${getLinkStyle(v.bg)}">
         <img src="${v.icon}">
         <span class="txt" style="font-family:'${v.font || 'Vazirmatn'}',sans-serif; color:${v.color || '#fff'}">${v.title}</span>
@@ -322,10 +395,31 @@ async function load() {
 
   worksList.innerHTML = works ? Object.entries(works).reverse().map(([k, v]) => `
     <div class="work">
-      <button class="del" onclick="del('works','${k}')">✕</button>
       <img src="${v.image}" onclick="bigImg.src=this.src;imgModal.classList.add('open')">
       <div><b>${v.title}</b>${v.price ? `<div class="price">${v.price}</div>` : ''}</div>
     </div>`).join('') : '<p style="grid-column:1/-1;text-align:center;opacity:.6">هیچ کارێک نییە</p>';
+
+  // لیستی ئەدمین - لینکەکان (جیا)
+  adminLinksList.innerHTML = links ? Object.entries(links).map(([k, v]) => `
+    <div class="item-row">
+      <img src="${v.icon}">
+      <div class="info">
+        <b>${v.title}</b>
+        <small>${v.url}</small>
+      </div>
+      <button class="del-btn" onclick="del('links','${k}')">✕</button>
+    </div>`).join('') : '<p style="text-align:center;opacity:.6">هیچ لینکێک نییە</p>';
+
+  // لیستی ئەدمین - کارەکان (جیا)
+  adminWorksList.innerHTML = works ? Object.entries(works).reverse().map(([k, v]) => `
+    <div class="item-row">
+      <img src="${v.image}">
+      <div class="info">
+        <b>${v.title}</b>
+        <small>${v.price || 'بێ نرخ'}</small>
+      </div>
+      <button class="del-btn" onclick="del('works','${k}')">✕</button>
+    </div>`).join('') : '<p style="text-align:center;opacity:.6">هیچ کارێک نییە</p>';
 }
 
 load();
