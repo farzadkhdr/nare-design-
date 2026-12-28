@@ -10,7 +10,6 @@
   html, body { height:100%; }
   body { background:#0e0918; color:#fff; min-height:100vh; padding-bottom:80px; overflow-x:hidden; }
   
-  /* باکگراوندی وێنە - fixed بۆ ئەوەی لەگەڵ سکڕۆڵ ناجوڵێت */
   .bg {
     position: fixed;
     top: 0; left: 0;
@@ -31,10 +30,61 @@
   .tab.active { display:block; }
   @keyframes fade { from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none} }
 
-  .profile { text-align:center; margin-bottom:25px; }
-  .avatar { width:105px; height:105px; border-radius:50%; object-fit:cover; border:3px solid #ff758f; box-shadow:0 0 25px rgba(255,117,143,0.45); }
-  .profile h1 { font-size:1.45rem; margin-top:10px; }
-  .profile p { font-size:0.88rem; color:#e0aaff; }
+  /* ===== پرۆفایل ===== */
+  .profile { text-align:center; margin-bottom:30px; position:relative; }
+
+  /* باکگراوندی جوان لە دواوەی وێنەی پرۆفایل */
+  .avatar-wrap {
+    position: relative;
+    width: 170px;
+    height: 170px;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .avatar-glow {
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #ff758f, #9d4edd, #ffd166, #06d6a0, #ff758f);
+    filter: blur(18px);
+    opacity: 0.75;
+    animation: spin 6s linear infinite;
+    z-index: 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .avatar-ring {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #ff758f, #9d4edd, #ffd166);
+    z-index: 1;
+    animation: spin 8s linear infinite reverse;
+  }
+  .avatar {
+    position: relative;
+    z-index: 2;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #fff;
+    box-shadow: 0 0 30px rgba(255,117,143,0.6);
+    background: #1a102b;
+  }
+
+  .profile h1 {
+    font-size: 1.7rem;
+    margin-top: 6px;
+    font-weight: 700;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+  }
+  .profile p {
+    font-size: 0.95rem;
+    margin-top: 4px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  }
 
   .link-card { display:flex; align-items:center; gap:12px; background:rgba(255,255,255,0.09); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.15); padding:10px 14px; border-radius:16px; color:#fff; text-decoration:none; margin-bottom:12px; position:relative; transition:.25s; }
   .link-card:hover { transform:translateY(-2px); border-color:#ff758f; }
@@ -47,9 +97,6 @@
   .work div { padding:8px; font-size:13px; }
   .price { color:#ffd166; font-weight:700; font-size:12px; }
 
-  .del { display:none; position:absolute; top:6px; left:6px; background:#e63946; color:#fff; border:none; width:24px; height:24px; border-radius:50%; cursor:pointer; z-index:5; }
-  body.admin .del { display:block; }
-
   nav { position:fixed; bottom:12px; left:50%; transform:translateX(-50%); width:92%; max-width:420px; background:rgba(18,11,30,0.9); backdrop-filter:blur(15px); border:1px solid rgba(255,255,255,0.18); border-radius:24px; display:flex; padding:6px; z-index:20; }
   nav button { flex:1; background:none; border:none; color:#c8b6ff; padding:8px; border-radius:18px; font-size:13px; cursor:pointer; }
   nav button.active { background:linear-gradient(45deg,#ff758f,#9d4edd); color:#fff; font-weight:700; }
@@ -57,7 +104,8 @@
   .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:50; justify-content:center; align-items:center; padding:16px; }
   .modal.open { display:flex; }
   .box { background:#1a102b; border:1px solid rgba(255,255,255,0.2); border-radius:20px; width:100%; max-width:400px; padding:18px; max-height:90vh; overflow-y:auto; }
-  .box input, .box select { width:100%; padding:10px; margin:6px 0 12px; border-radius:12px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.06); color:#fff; }
+  .box input, .box select, .box textarea { width:100%; padding:10px; margin:6px 0 12px; border-radius:12px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.06); color:#fff; font-family:inherit; }
+  .box textarea { resize: vertical; min-height: 70px; }
   .box select option { background:#1a102b; color:#fff; }
   .box label { font-size:12px; color:#e0aaff; display:block; margin-top:4px; }
   .btn-main { width:100%; padding:11px; border:none; border-radius:12px; background:linear-gradient(45deg,#ff758f,#9d4edd); color:#fff; font-weight:700; cursor:pointer; }
@@ -77,9 +125,6 @@
   .color-row button { width:32px; height:32px; border-radius:50%; border:2px solid rgba(255,255,255,0.3); cursor:pointer; }
   .color-row button.active { border-color:#fff; box-shadow:0 0 10px rgba(255,255,255,0.6); }
 
-  .admin-list { display:none; }
-  body.admin .admin-list { display:block; }
-
   .back-btn { display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); color:#fff; padding:8px 16px; border-radius:20px; cursor:pointer; font-size:13px; margin-bottom:16px; }
   .back-btn:hover { background:rgba(255,255,255,0.2); }
 
@@ -97,11 +142,17 @@
   .item-row .del-btn { background:#e63946; color:#fff; border:none; width:28px; height:28px; border-radius:50%; cursor:pointer; }
 
   .add-btn { width:100%; padding:11px; border:none; border-radius:12px; background:linear-gradient(45deg,#06d6a0,#118ab2); color:#fff; font-weight:700; cursor:pointer; margin-bottom:16px; }
+
+  .preview-img {
+    width: 80px; height: 80px; border-radius: 50%; object-fit: cover;
+    border: 2px solid #ff758f; margin: 0 auto 10px; display: block;
+    background: #0e0918;
+  }
 </style>
 </head>
 <body>
 
-<div class="bg"></div>
+<div class="bg" id="bgLayer"></div>
 
 <header>
   <strong>✨ NARE DESIGN</strong>
@@ -114,9 +165,13 @@
   <div id="mainView">
     <section id="contact" class="tab active">
       <div class="profile">
-        <img class="avatar" src="https://raw.githubusercontent.com/farzadkhdr/nare-design-/main/7260445D-B22B-4AB3-ABEA-85E97D5631BF.jpeg">
-        <h1>Nare Design</h1>
-        <p>دیزاینی تایبەت بۆ بوک و زاوا 💍</p>
+        <div class="avatar-wrap">
+          <div class="avatar-glow"></div>
+          <div class="avatar-ring"></div>
+          <img class="avatar" id="profileAvatar" src="https://raw.githubusercontent.com/farzadkhdr/nare-design-/main/7260445D-B22B-4AB3-ABEA-85E97D5631BF.jpeg">
+        </div>
+        <h1 id="profileName">Nare Design</h1>
+        <p id="profileBio">دیزاینی تایبەت بۆ بوک و زاوا 💍</p>
       </div>
       <div id="linksList"></div>
     </section>
@@ -130,6 +185,7 @@
   <!-- ===== بەشی ئەدمین ===== -->
   <div id="adminView" style="display:none">
 
+    <!-- لیستی لینکەکان -->
     <div id="adminLinks" class="admin-section active">
       <div class="admin-header">
         <h2>📱 لیستی لینکەکان</h2>
@@ -139,6 +195,7 @@
       <div id="adminLinksList"></div>
     </div>
 
+    <!-- لیستی کارەکان -->
     <div id="adminWorks" class="admin-section">
       <div class="admin-header">
         <h2>🖼️ لیستی کارەکان</h2>
@@ -146,6 +203,66 @@
       </div>
       <button class="add-btn" onclick="openWorkForm()">+ زیادکردنی کاری نوێ</button>
       <div id="adminWorksList"></div>
+    </div>
+
+    <!-- ڕێکخستنی پرۆفایل -->
+    <div id="adminProfile" class="admin-section">
+      <div class="admin-header">
+        <h2>⚙️ ڕێکخستنی پرۆفایل</h2>
+        <button class="back-btn" onclick="goMain()">→ گەڕانەوە</button>
+      </div>
+
+      <img class="preview-img" id="prevAvatar" src="https://raw.githubusercontent.com/farzadkhdr/nare-design-/main/7260445D-B22B-4AB3-ABEA-85E97D5631BF.jpeg">
+
+      <label>وێنەی پرۆفایل</label>
+      <input type="file" id="pAvatar" accept="image/*">
+
+      <label>ناوی ژێر وێنەکە</label>
+      <input id="pName" placeholder="Nare Design">
+
+      <label>وەسف / بایۆ</label>
+      <textarea id="pBio" placeholder="دیزاینی تایبەت بۆ بوک و زاوا 💍"></textarea>
+
+      <label>فۆنتی ناو</label>
+      <select id="pNameFont">
+        <option value="Vazirmatn">Vazirmatn</option>
+        <option value="Noto Kufi Arabic">Noto Kufi Arabic</option>
+        <option value="Cairo">Cairo</option>
+        <option value="Tajawal">Tajawal</option>
+        <option value="Amiri">Amiri</option>
+        <option value="Changa">Changa</option>
+        <option value="El Messiri">El Messiri</option>
+        <option value="Reem Kufi">Reem Kufi</option>
+        <option value="Lalezar">Lalezar</option>
+        <option value="Markazi Text">Markazi Text</option>
+        <option value="Almarai">Almarai</option>
+      </select>
+
+      <label>ڕەنگی ناو</label>
+      <div class="color-row" id="pNameColorRow"></div>
+
+      <label>فۆنتی وەسف</label>
+      <select id="pBioFont">
+        <option value="Vazirmatn">Vazirmatn</option>
+        <option value="Noto Kufi Arabic">Noto Kufi Arabic</option>
+        <option value="Cairo">Cairo</option>
+        <option value="Tajawal">Tajawal</option>
+        <option value="Amiri">Amiri</option>
+        <option value="Changa">Changa</option>
+        <option value="El Messiri">El Messiri</option>
+        <option value="Reem Kufi">Reem Kufi</option>
+        <option value="Lalezar">Lalezar</option>
+        <option value="Markazi Text">Markazi Text</option>
+        <option value="Almarai">Almarai</option>
+      </select>
+
+      <label>ڕەنگی وەسف</label>
+      <div class="color-row" id="pBioColorRow"></div>
+
+      <label>وێنەی باکگراوندی گشتی</label>
+      <input type="file" id="pBg" accept="image/*">
+
+      <button class="btn-main" onclick="saveProfile()">💾 پاشەکەوتکردن</button>
     </div>
 
   </div>
@@ -160,6 +277,7 @@
 <nav id="adminNav" style="display:none">
   <button class="active" onclick="adminNavTab('adminLinks',this)">📱 لینکەکان</button>
   <button onclick="adminNavTab('adminWorks',this)">🖼️ کارەکان</button>
+  <button onclick="adminNavTab('adminProfile',this)">⚙️ پرۆفایل</button>
 </nav>
 
 <!-- مۆداڵی چوونە ژوورەوە -->
@@ -239,6 +357,8 @@ const COLORS = ['#ffffff','#ff758f','#9d4edd','#ffd166','#06d6a0','#118ab2','#e6
 let selectedColor = '#ffffff';
 let selectedBg = 'glass';
 let selectedSocial = 'instagram';
+let pNameColor = '#ffffff';
+let pBioColor = '#e0aaff';
 
 const BG_STYLES = {
   glass: { bg:'rgba(255,255,255,0.09)', border:'1px solid rgba(255,255,255,0.15)', radius:'16px' },
@@ -249,15 +369,18 @@ const BG_STYLES = {
   dark: { bg:'rgba(0,0,0,0.5)', border:'1px solid rgba(255,255,255,0.1)', radius:'12px' }
 };
 
-function buildColors() {
-  const row = document.getElementById('lColorRow');
-  row.innerHTML = COLORS.map(c => `<button style="background:${c}" class="${c===selectedColor?'active':''}" onclick="pickColor('${c}',this)"></button>`).join('');
+function buildColorRow(rowId, selected, cb) {
+  const row = document.getElementById(rowId);
+  row.innerHTML = COLORS.map(c => `<button style="background:${c}" class="${c===selected?'active':''}" onclick="pickColor('${rowId}','${c}',this)"></button>`).join('');
 }
-function pickColor(c, btn) {
-  selectedColor = c;
+function pickColor(rowId, c, btn) {
   btn.parentNode.querySelectorAll('button').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
+  if (rowId === 'lColorRow') selectedColor = c;
+  if (rowId === 'pNameColorRow') pNameColor = c;
+  if (rowId === 'pBioColorRow') pBioColor = c;
 }
+
 function buildBgStyles() {
   const row = document.getElementById('lBgRow');
   const names = { glass:'شووشە', solid:'ڕەش', gradient:'گرادیانت', outline:'چوارچێوە', rounded:'خڕ', dark:'تاریک' };
@@ -268,7 +391,10 @@ function pickBg(k, btn) {
   btn.parentNode.querySelectorAll('button').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
 }
-buildColors();
+
+buildColorRow('lColorRow', selectedColor);
+buildColorRow('pNameColorRow', pNameColor);
+buildColorRow('pBioColorRow', pBioColor);
 buildBgStyles();
 
 function setSocial(s, btn) {
@@ -322,6 +448,7 @@ function login() {
     closeM('loginModal');
     passInput.value = "";
     goAdmin();
+    loadProfileIntoForm();
   } else alert("پاسۆرد هەڵەیە!");
 }
 
@@ -340,6 +467,15 @@ const toBase64 = (file, max = 550) => new Promise(res => {
     img.src = e.target.result;
   };
   r.readAsDataURL(file);
+});
+
+// پیشاندانی خێرای وێنەی پرۆفایل لە فۆرم
+document.addEventListener('change', e => {
+  if (e.target.id === 'pAvatar' && e.target.files[0]) {
+    const r = new FileReader();
+    r.onload = ev => document.getElementById('prevAvatar').src = ev.target.result;
+    r.readAsDataURL(e.target.files[0]);
+  }
 });
 
 async function addLink() {
@@ -380,12 +516,69 @@ function getLinkStyle(bgKey) {
   return `background:${s.bg}; border:${s.border}; border-radius:${s.radius};`;
 }
 
+// ===== پرۆفایل =====
+async function saveProfile() {
+  const data = {
+    name: pName.value || 'Nare Design',
+    bio: pBio.value || '',
+    nameFont: pNameFont.value,
+    nameColor: pNameColor,
+    bioFont: pBioFont.value,
+    bioColor: pBioColor,
+    avatar: null,
+    bg: null
+  };
+
+  if (pAvatar.files[0]) data.avatar = await toBase64(pAvatar.files[0], 400);
+  if (pBg.files[0]) data.bg = await toBase64(pBg.files[0], 800);
+
+  // ئەگەر وێنە نەگۆڕابوو، ئەوا وەک خۆی بهێڵەرەوە
+  const current = await fetch(`${DB}/profile.json`).then(r => r.json());
+  if (!data.avatar && current && current.avatar) data.avatar = current.avatar;
+  if (!data.bg && current && current.bg) data.bg = current.bg;
+
+  await fetch(`${DB}/profile.json`, { method:'PUT', body:JSON.stringify(data) });
+  alert("پاشەکەوت کرا ✅");
+  load();
+}
+
+function loadProfileIntoForm() {
+  fetch(`${DB}/profile.json`).then(r => r.json()).then(p => {
+    if (!p) return;
+    pName.value = p.name || '';
+    pBio.value = p.bio || '';
+    pNameFont.value = p.nameFont || 'Vazirmatn';
+    pBioFont.value = p.bioFont || 'Vazirmatn';
+    pNameColor = p.nameColor || '#ffffff';
+    pBioColor = p.bioColor || '#e0aaff';
+    buildColorRow('pNameColorRow', pNameColor);
+    buildColorRow('pBioColorRow', pBioColor);
+    if (p.avatar) document.getElementById('prevAvatar').src = p.avatar;
+  });
+}
+
 async function load() {
-  const [links, works] = await Promise.all([
+  const [links, works, profile] = await Promise.all([
     fetch(`${DB}/links.json`).then(r => r.json()),
-    fetch(`${DB}/works.json`).then(r => r.json())
+    fetch(`${DB}/works.json`).then(r => r.json()),
+    fetch(`${DB}/profile.json`).then(r => r.json())
   ]);
 
+  // پرۆفایل
+  if (profile) {
+    document.getElementById('profileAvatar').src = profile.avatar || LOGO;
+    document.getElementById('profileName').textContent = profile.name || 'Nare Design';
+    document.getElementById('profileName').style.fontFamily = `'${profile.nameFont || 'Vazirmatn'}', sans-serif`;
+    document.getElementById('profileName').style.color = profile.nameColor || '#fff';
+    document.getElementById('profileBio').textContent = profile.bio || '';
+    document.getElementById('profileBio').style.fontFamily = `'${profile.bioFont || 'Vazirmatn'}`, sans-serif`;
+    document.getElementById('profileBio').style.color = profile.bioColor || '#e0aaff';
+    if (profile.bg) {
+      document.getElementById('bgLayer').style.background = `url('${profile.bg}') center center / cover no-repeat`;
+    }
+  }
+
+  // لینکەکان
   linksList.innerHTML = links ? Object.entries(links).map(([k, v]) => `
     <div style="position:relative">
       <a class="link-card" href="${v.url}" target="_blank" style="${getLinkStyle(v.bg)}">
@@ -395,12 +588,14 @@ async function load() {
       </a>
     </div>`).join('') : '<p style="text-align:center;opacity:.6">هیچ لینکێک نییە</p>';
 
+  // کارەکان
   worksList.innerHTML = works ? Object.entries(works).reverse().map(([k, v]) => `
     <div class="work">
       <img src="${v.image}" onclick="bigImg.src=this.src;imgModal.classList.add('open')">
       <div><b>${v.title}</b>${v.price ? `<div class="price">${v.price}</div>` : ''}</div>
     </div>`).join('') : '<p style="grid-column:1/-1;text-align:center;opacity:.6">هیچ کارێک نییە</p>';
 
+  // لیستی ئەدمین - لینکەکان
   adminLinksList.innerHTML = links ? Object.entries(links).map(([k, v]) => `
     <div class="item-row">
       <img src="${v.icon}">
@@ -411,6 +606,7 @@ async function load() {
       <button class="del-btn" onclick="del('links','${k}')">✕</button>
     </div>`).join('') : '<p style="text-align:center;opacity:.6">هیچ لینکێک نییە</p>';
 
+  // لیستی ئەدمین - کارەکان
   adminWorksList.innerHTML = works ? Object.entries(works).reverse().map(([k, v]) => `
     <div class="item-row">
       <img src="${v.image}">
