@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Nare Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Vazirmatn',sans-serif; }
+  body { background:#0e0918; color:#fff; min-height:100vh; padding-bottom:80px; }
+  
+  /* باکگراوند بە وێنەی لۆگۆ */
+  .bg { position:fixed; inset:0; background:url('https://raw.githubusercontent.com/farzadkhdr/nare-design-/main/7260445D-B22B-4AB3-ABEA-85E97D5631BF.jpeg') center/cover; filter:blur(10px) brightness(0.3); z-index:-1; }
+  
+  /* سەرەوە */
+  header { display:flex; justify-content:space-between; align-items:center; padding:14px 18px; background:rgba(0,0,0,0.35); backdrop-filter:blur(10px); position:sticky; top:0; z-index:10; }
+  .btn-top { background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.2); color:#fff; padding:6px 14px; border-radius:20px; cursor:pointer; font-size:13px; }
+  
+  /* کۆنتێنەر و پرۆفایل */
+  .wrap { max-width:460px; margin:auto; padding:20px 16px; }
+  .tab { display:none; animation:fade .35s ease; }
+  .tab.active { display:block; }
+  @keyframes fade { from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none} }
+
+  .profile { text-align:center; margin-bottom:25px; }
+  .avatar { width:105px; height:105px; border-radius:50%; object-fit:cover; border:3px solid #ff758f; box-shadow:0 0 25px rgba(255,117,143,0.45); }
+  .profile h1 { font-size:1.45rem; margin-top:10px; }
+  .profile p { font-size:0.88rem; color:#e0aaff; }
+
+  /* لینکەکان */
+  .link-card { display:flex; align-items:center; gap:12px; background:rgba(255,255,255,0.09); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.15); padding:10px 14px; border-radius:16px; color:#fff; text-decoration:none; margin-bottom:12px; position:relative; transition:.25s; }
+  .link-card:hover { transform:translateY(-2px); border-color:#ff758f; }
+  .link-card img { width:40px; height:40px; border-radius:10px; object-fit:cover; }
+  .link-card span { flex:1; font-weight:700; }
+
+  /* نمونەی کارەکان */
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .work { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.14); border-radius:16px; overflow:hidden; position:relative; text-align:center; }
+  .work img { width:100%; height:155px; object-fit:cover; cursor:pointer; display:block; }
+  .work div { padding:8px; font-size:13px; }
+  .price { color:#ffd166; font-weight:700; font-size:12px; }
+
+  /* دوگمەی سڕینەوە (تەنها بۆ ئەدمین) */
+  .del { display:none; position:absolute; top:6px; left:6px; background:#e63946; color:#fff; border:none; width:24px; height:24px; border-radius:50%; cursor:pointer; z-index:5; }
+  body.admin .del { display:block; }
+
+  /* مێنۆی خوارەوە */
+  nav { position:fixed; bottom:12px; left:50%; transform:translateX(-50%); width:92%; max-width:420px; background:rgba(18,11,30,0.9); backdrop-filter:blur(15px); border:1px solid rgba(255,255,255,0.18); border-radius:24px; display:flex; padding:6px; z-index:20; }
+  nav button { flex:1; background:none; border:none; color:#c8b6ff; padding:8px; border-radius:18px; font-size:13px; cursor:pointer; }
+  nav button.active { background:linear-gradient(45deg,#ff758f,#9d4edd); color:#fff; font-weight:700; }
+
+  /* مۆداڵ */
+  .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:50; justify-content:center; align-items:center; padding:16px; }
+  .modal.open { display:flex; }
+  .box { background:#1a102b; border:1px solid rgba(255,255,255,0.2); border-radius:20px; width:100%; max-width:380px; padding:18px; }
+  .box input { width:100%; padding:10px; margin:6px 0 12px; border-radius:12px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.06); color:#fff; }
+  .btn-main { width:100%; padding:11px; border:none; border-radius:12px; background:linear-gradient(45deg,#ff758f,#9d4edd); color:#fff; font-weight:700; cursor:pointer; }
+  .row { display:flex; gap:8px; margin-bottom:12px; }
+  .row button { flex:1; padding:8px; border-radius:10px; border:none; background:rgba(255,255,255,0.1); color:#fff; cursor:pointer; }
+  .row button.active { background:#e0aaff; color:#110820; font-weight:700; }
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<header>
+  <strong>✨ NARE DESIGN</strong>
+  <button class="btn-top" onclick="openAuth()" id="authBtn">🔐 چوونە ژوورەوە</button>
+</header>
+
+<div class="wrap">
+  <!-- پەیوەندی -->
+  <section id="contact" class="tab active">
+    <div class="profile">
+      <img class="avatar" src="https://raw.githubusercontent.com/farzadkhdr/nare-design-/main/7260445D-B22B-4AB3-ABEA-85E97D5631BF.jpeg">
+      <h1>Nare Design</h1>
+      <p>دیزاینی تایبەت بۆ بوک و زاوا 💍</p>
+    </div>
+    <div id="linksList"></div>
+  </section>
+
+  <!-- نمونەی کارەکان -->
+  <section id="works" class="tab">
+    <h2 style="text-align:center; margin-bottom:16px; color:#e0aaff;">نمونەی کارەکانمان 🎨</h2>
+    <div class="grid" id="worksList"></div>
+  </section>
+</div>
+
+<nav>
+  <button class="active" onclick="showTab('contact',this)">📱 پەیوەندی کردن</button>
+  <button onclick="showTab('works',this)">🖼️ نمونەی کارەکان</button>
+</nav>
+
+<!-- مۆداڵی چوونە ژوورەوە -->
+<div class="modal" id="loginModal">
+  <div class="box">
+    <h3 style="margin-bottom:10px;">پاسۆردی ئەدمین</h3>
+    <input type="password" id="passInput" placeholder="********">
+    <button class="btn-main" onclick="login()">چوونە ژوورەوە</button>
+    <button class="btn-top" style="width:100%; margin-top:8px;" onclick="closeM('loginModal')">داخستن</button>
+  </div>
+</div>
+
+<!-- پانێڵی ئەدمین -->
+<div class="modal" id="adminModal">
+  <div class="box">
+    <div class="row">
+      <button class="active" onclick="adminTab('lForm',this)">+ لینک</button>
+      <button onclick="adminTab('wForm',this)">+ کار</button>
+    </div>
+
+    <div id="lForm">
+      <input id="lTitle" placeholder="ناوی هەژمار (بۆ نموونە: Instagram)">
+      <input id="lUrl" placeholder="لینکی هەژمار (https://...)">
+      <input type="file" id="lIcon" accept="image/*">
+      <button class="btn-main" onclick="addLink()">زیادکردنی لینک</button>
+    </div>
+
+    <div id="wForm" style="display:none">
+      <input type="file" id="wImg" accept="image/*">
+      <input id="wTitle" placeholder="تایتڵی کارەکە">
+      <input id="wPrice" placeholder="نرخ (ئارەزوومەندانە)">
+      <button class="btn-main" onclick="addWork()">زیادکردنی کار</button>
+    </div>
+
+    <button class="btn-top" style="width:100%; margin-top:10px;" onclick="closeM('adminModal')">داخستن</button>
+  </div>
+</div>
+
+<!-- پیشاندانی وێنە -->
+<div class="modal" id="imgModal" onclick="closeM('imgModal')">
+  <img id="bigImg" style="max-width:100%; max-height:85vh; border-radius:14px;">
+</div>
+
+<script>
+const DB = "https://nare-design-default-rtdb.firebaseio.com";
+const LOGO = "https://raw.githubusercontent.com/farzadkhdr/nare-design-/main/7260445D-B22B-4AB3-ABEA-85E97D5631BF.jpeg";
+let isAdmin = false;
+
+const showTab = (id, btn) => {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+};
+
+const adminTab = (id, btn) => {
+  lForm.style.display = id === 'lForm' ? 'block' : 'none';
+  wForm.style.display = id === 'wForm' ? 'block' : 'none';
+  btn.parentNode.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+};
+
+const closeM = id => document.getElementById(id).classList.remove('open');
+const openAuth = () => document.getElementById(isAdmin ? 'adminModal' : 'loginModal').classList.add('open');
+
+function login() {
+  if (passInput.value.trim() === "nare0101") {
+    isAdmin = true;
+    document.body.classList.add('admin');
+    authBtn.textContent = "⚙️ بەڕێوەبردن";
+    closeM('loginModal');
+    adminModal.classList.add('open');
+    passInput.value = "";
+  } else alert("پاسۆرد هەڵەیە!");
+}
+
+const toBase64 = (file, max = 550) => new Promise(res => {
+  const r = new FileReader();
+  r.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      let w = img.width, h = img.height;
+      if (w > max) { h *= max / w; w = max; }
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      res(c.toDataURL('image/jpeg', 0.8));
+    };
+    img.src = e.target.result;
+  };
+  r.readAsDataURL(file);
+});
+
+async function addLink() {
+  if (!lTitle.value || !lUrl.value) return alert("ناو و لینک بنووسە");
+  const icon = lIcon.files[0] ? await toBase64(lIcon.files[0], 150) : LOGO;
+  await fetch(`${DB}/links.json`, { method:'POST', body:JSON.stringify({ title:lTitle.value, url:lUrl.value, icon }) });
+  lTitle.value = lUrl.value = lIcon.value = "";
+  load();
+}
+
+async function addWork() {
+  if (!wImg.files[0] || !wTitle.value) return alert("وێنە و تایتڵ هەڵبژێرە");
+  const image = await toBase64(wImg.files[0], 650);
+  await fetch(`${DB}/works.json`, { method:'POST', body:JSON.stringify({ title:wTitle.value, price:wPrice.value, image }) });
+  wTitle.value = wPrice.value = wImg.value = "";
+  load();
+}
+
+async function del(type, key) {
+  if (!confirm("دڵنیایت لە سڕینەوە؟")) return;
+  await fetch(`${DB}/${type}/${key}.json`, { method:'DELETE' });
+  load();
+}
+
+async function load() {
+  const [links, works] = await Promise.all([
+    fetch(`${DB}/links.json`).then(r => r.json()),
+    fetch(`${DB}/works.json`).then(r => r.json())
+  ]);
+
+  linksList.innerHTML = links ? Object.entries(links).map(([k, v]) => `
+    <div style="position:relative">
+      <button class="del" onclick="del('links','${k}')">✕</button>
+      <a class="link-card" href="${v.url}" target="_blank">
+        <img src="${v.icon}"><span>${v.title}</span><b>←</b>
+      </a>
+    </div>`).join('') : '<p style="text-align:center;opacity:.6">هیچ لینکێک نییە</p>';
+
+  worksList.innerHTML = works ? Object.entries(works).reverse().map(([k, v]) => `
+    <div class="work">
+      <button class="del" onclick="del('works','${k}')">✕</button>
+      <img src="${v.image}" onclick="bigImg.src=this.src;imgModal.classList.add('open')">
+      <div><b>${v.title}</b>${v.price ? `<div class="price">${v.price}</div>` : ''}</div>
+    </div>`).join('') : '<p style="grid-column:1/-1;text-align:center;opacity:.6">هیچ کارێک نییە</p>';
+}
+
+load();
+</script>
+</body>
+</html>
