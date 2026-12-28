@@ -33,7 +33,6 @@
   /* ===== پرۆفایل ===== */
   .profile { text-align:center; margin-bottom:30px; position:relative; }
 
-  /* باکگراوندی جوان لە دواوەی وێنەی پرۆفایل */
   .avatar-wrap {
     position: relative;
     width: 170px;
@@ -369,7 +368,7 @@ const BG_STYLES = {
   dark: { bg:'rgba(0,0,0,0.5)', border:'1px solid rgba(255,255,255,0.1)', radius:'12px' }
 };
 
-function buildColorRow(rowId, selected, cb) {
+function buildColorRow(rowId, selected) {
   const row = document.getElementById(rowId);
   row.innerHTML = COLORS.map(c => `<button style="background:${c}" class="${c===selected?'active':''}" onclick="pickColor('${rowId}','${c}',this)"></button>`).join('');
 }
@@ -469,7 +468,6 @@ const toBase64 = (file, max = 550) => new Promise(res => {
   r.readAsDataURL(file);
 });
 
-// پیشاندانی خێرای وێنەی پرۆفایل لە فۆرم
 document.addEventListener('change', e => {
   if (e.target.id === 'pAvatar' && e.target.files[0]) {
     const r = new FileReader();
@@ -516,7 +514,6 @@ function getLinkStyle(bgKey) {
   return `background:${s.bg}; border:${s.border}; border-radius:${s.radius};`;
 }
 
-// ===== پرۆفایل =====
 async function saveProfile() {
   const data = {
     name: pName.value || 'Nare Design',
@@ -532,7 +529,6 @@ async function saveProfile() {
   if (pAvatar.files[0]) data.avatar = await toBase64(pAvatar.files[0], 400);
   if (pBg.files[0]) data.bg = await toBase64(pBg.files[0], 800);
 
-  // ئەگەر وێنە نەگۆڕابوو، ئەوا وەک خۆی بهێڵەرەوە
   const current = await fetch(`${DB}/profile.json`).then(r => r.json());
   if (!data.avatar && current && current.avatar) data.avatar = current.avatar;
   if (!data.bg && current && current.bg) data.bg = current.bg;
@@ -564,21 +560,19 @@ async function load() {
     fetch(`${DB}/profile.json`).then(r => r.json())
   ]);
 
-  // پرۆفایل
   if (profile) {
     document.getElementById('profileAvatar').src = profile.avatar || LOGO;
     document.getElementById('profileName').textContent = profile.name || 'Nare Design';
     document.getElementById('profileName').style.fontFamily = `'${profile.nameFont || 'Vazirmatn'}', sans-serif`;
     document.getElementById('profileName').style.color = profile.nameColor || '#fff';
     document.getElementById('profileBio').textContent = profile.bio || '';
-    document.getElementById('profileBio').style.fontFamily = `'${profile.bioFont || 'Vazirmatn'}`, sans-serif`;
+    document.getElementById('profileBio').style.fontFamily = `'${profile.bioFont || 'Vazirmatn'}', sans-serif`;
     document.getElementById('profileBio').style.color = profile.bioColor || '#e0aaff';
     if (profile.bg) {
       document.getElementById('bgLayer').style.background = `url('${profile.bg}') center center / cover no-repeat`;
     }
   }
 
-  // لینکەکان
   linksList.innerHTML = links ? Object.entries(links).map(([k, v]) => `
     <div style="position:relative">
       <a class="link-card" href="${v.url}" target="_blank" style="${getLinkStyle(v.bg)}">
@@ -588,14 +582,12 @@ async function load() {
       </a>
     </div>`).join('') : '<p style="text-align:center;opacity:.6">هیچ لینکێک نییە</p>';
 
-  // کارەکان
   worksList.innerHTML = works ? Object.entries(works).reverse().map(([k, v]) => `
     <div class="work">
       <img src="${v.image}" onclick="bigImg.src=this.src;imgModal.classList.add('open')">
       <div><b>${v.title}</b>${v.price ? `<div class="price">${v.price}</div>` : ''}</div>
     </div>`).join('') : '<p style="grid-column:1/-1;text-align:center;opacity:.6">هیچ کارێک نییە</p>';
 
-  // لیستی ئەدمین - لینکەکان
   adminLinksList.innerHTML = links ? Object.entries(links).map(([k, v]) => `
     <div class="item-row">
       <img src="${v.icon}">
@@ -606,7 +598,6 @@ async function load() {
       <button class="del-btn" onclick="del('links','${k}')">✕</button>
     </div>`).join('') : '<p style="text-align:center;opacity:.6">هیچ لینکێک نییە</p>';
 
-  // لیستی ئەدمین - کارەکان
   adminWorksList.innerHTML = works ? Object.entries(works).reverse().map(([k, v]) => `
     <div class="item-row">
       <img src="${v.image}">
