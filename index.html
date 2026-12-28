@@ -35,37 +35,121 @@
 
   .avatar-wrap {
     position: relative;
-    width: 170px;
-    height: 170px;
-    margin: 0 auto 14px;
+    width: 190px;
+    height: 190px;
+    margin: 0 auto 16px;
     display: flex;
     align-items: center;
     justify-content: center;
   }
-  .avatar-glow {
-    position: absolute;
-    inset: -14px;
-    border-radius: 50%;
+
+  /* ===== شێوەکانی چوارچێوەی وێنەی پرۆفایل ===== */
+  /* شێوەی 1: گەردەلولی ڕەنگاوڕەنگ */
+  .avatar-wrap.style-glow .avatar-glow {
+    position: absolute; inset: -16px; border-radius: 50%;
     background: conic-gradient(from 0deg, #ff758f, #9d4edd, #ffd166, #06d6a0, #ff758f);
-    filter: blur(18px);
-    opacity: 0.75;
-    animation: spin 6s linear infinite;
-    z-index: 0;
+    filter: blur(20px); opacity: 0.85; animation: spin 6s linear infinite; z-index: 0;
   }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .avatar-ring {
-    position: absolute;
-    inset: -6px;
-    border-radius: 50%;
+  .avatar-wrap.style-glow .avatar-ring {
+    position: absolute; inset: -7px; border-radius: 50%;
     background: linear-gradient(45deg, #ff758f, #9d4edd, #ffd166);
-    z-index: 1;
-    animation: spin 8s linear infinite reverse;
+    z-index: 1; animation: spin 8s linear infinite reverse;
   }
+
+  /* شێوەی 2: بازنەی ئاگرین */
+  .avatar-wrap.style-fire .avatar-glow {
+    position: absolute; inset: -12px; border-radius: 50%;
+    background: conic-gradient(from 0deg, #ff0000, #ff8c00, #ffd700, #ff4500, #ff0000);
+    filter: blur(16px); opacity: 0.9; animation: spin 4s linear infinite; z-index: 0;
+  }
+  .avatar-wrap.style-fire .avatar-ring {
+    position: absolute; inset: -8px; border-radius: 50%;
+    background: linear-gradient(45deg, #ff0000, #ff8c00, #ffd700);
+    z-index: 1; animation: spin 5s linear infinite reverse;
+  }
+
+  /* شێوەی 3: ئاوەکە */
+  .avatar-wrap.style-water .avatar-glow {
+    position: absolute; inset: -14px; border-radius: 50%;
+    background: conic-gradient(from 0deg, #00c6ff, #0072ff, #00c6ff);
+    filter: blur(18px); opacity: 0.85; animation: spin 5s linear infinite; z-index: 0;
+  }
+  .avatar-wrap.style-water .avatar-ring {
+    position: absolute; inset: -7px; border-radius: 50%;
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    z-index: 1; animation: spin 7s linear infinite reverse;
+  }
+
+  /* شێوەی 4: سەوز */
+  .avatar-wrap.style-nature .avatar-glow {
+    position: absolute; inset: -14px; border-radius: 50%;
+    background: conic-gradient(from 0deg, #06d6a0, #118ab2, #06d6a0);
+    filter: blur(18px); opacity: 0.85; animation: spin 6s linear infinite; z-index: 0;
+  }
+  .avatar-wrap.style-nature .avatar-ring {
+    position: absolute; inset: -7px; border-radius: 50%;
+    background: linear-gradient(45deg, #06d6a0, #118ab2);
+    z-index: 1; animation: spin 8s linear infinite reverse;
+  }
+
+  /* شێوەی 5: زێرین */
+  .avatar-wrap.style-gold .avatar-glow {
+    position: absolute; inset: -14px; border-radius: 50%;
+    background: conic-gradient(from 0deg, #ffd700, #ffb347, #ffd700);
+    filter: blur(18px); opacity: 0.9; animation: spin 5s linear infinite; z-index: 0;
+  }
+  .avatar-wrap.style-gold .avatar-ring {
+    position: absolute; inset: -7px; border-radius: 50%;
+    background: linear-gradient(45deg, #ffd700, #ffb347);
+    z-index: 1; animation: spin 7s linear infinite reverse;
+  }
+
+  /* شێوەی 6: نەرم (بێ خڕ) */
+  .avatar-wrap.style-soft .avatar-glow {
+    position: absolute; inset: -8px; border-radius: 50%;
+    background: rgba(255,255,255,0.15); filter: blur(10px); opacity: 0.6; z-index: 0;
+  }
+  .avatar-wrap.style-soft .avatar-ring {
+    position: absolute; inset: -4px; border-radius: 50%;
+    background: rgba(255,255,255,0.3); z-index: 1;
+  }
+
+  /* شێوەی 7: دوو بازنە */
+  .avatar-wrap.style-double .avatar-glow {
+    position: absolute; inset: -18px; border-radius: 50%;
+    background: conic-gradient(from 0deg, #ff758f, #9d4edd, #ff758f);
+    filter: blur(20px); opacity: 0.7; animation: spin 8s linear infinite; z-index: 0;
+  }
+  .avatar-wrap.style-double .avatar-ring {
+    position: absolute; inset: -8px; border-radius: 50%;
+    background: linear-gradient(45deg, #ff758f, #9d4edd);
+    z-index: 1; animation: spin 10s linear infinite reverse;
+  }
+  .avatar-wrap.style-double .avatar-ring2 {
+    position: absolute; inset: -3px; border-radius: 50%;
+    background: linear-gradient(45deg, #ffd166, #06d6a0);
+    z-index: 2;
+  }
+
+  /* شێوەی 8: پڕشنگدار */
+  .avatar-wrap.style-star .avatar-glow {
+    position: absolute; inset: -16px; border-radius: 50%;
+    background: conic-gradient(from 0deg, #ff758f, #ffd166, #9d4edd, #06d6a0, #ff758f);
+    filter: blur(22px); opacity: 0.85; animation: spin 3s linear infinite; z-index: 0;
+  }
+  .avatar-wrap.style-star .avatar-ring {
+    position: absolute; inset: -9px; border-radius: 50%;
+    background: linear-gradient(45deg, #ffd166, #ff758f, #9d4edd, #06d6a0);
+    z-index: 1; animation: spin 4s linear infinite reverse;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
   .avatar {
     position: relative;
-    z-index: 2;
-    width: 160px;
-    height: 160px;
+    z-index: 3;
+    width: 170px;
+    height: 170px;
     border-radius: 50%;
     object-fit: cover;
     border: 4px solid #fff;
@@ -74,15 +158,18 @@
   }
 
   .profile h1 {
-    font-size: 1.7rem;
-    margin-top: 6px;
-    font-weight: 700;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    font-size: 2rem;
+    margin-top: 8px;
+    font-weight: 800;
+    text-shadow: 0 3px 14px rgba(0,0,0,0.8);
+    letter-spacing: 0.5px;
   }
   .profile p {
-    font-size: 0.95rem;
-    margin-top: 4px;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    font-size: 1.1rem;
+    margin-top: 6px;
+    font-weight: 500;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    line-height: 1.7;
   }
 
   .link-card { display:flex; align-items:center; gap:12px; background:rgba(255,255,255,0.09); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.15); padding:10px 14px; border-radius:16px; color:#fff; text-decoration:none; margin-bottom:12px; position:relative; transition:.25s; }
@@ -102,18 +189,18 @@
 
   .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:50; justify-content:center; align-items:center; padding:16px; }
   .modal.open { display:flex; }
-  .box { background:#1a102b; border:1px solid rgba(255,255,255,0.2); border-radius:20px; width:100%; max-width:400px; padding:18px; max-height:90vh; overflow-y:auto; }
-  .box input, .box select, .box textarea { width:100%; padding:10px; margin:6px 0 12px; border-radius:12px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.06); color:#fff; font-family:inherit; }
-  .box textarea { resize: vertical; min-height: 70px; }
+  .box { background:#1a102b; border:1px solid rgba(255,255,255,0.2); border-radius:20px; width:100%; max-width:440px; padding:20px; max-height:90vh; overflow-y:auto; }
+  .box input, .box select, .box textarea { width:100%; padding:12px; margin:8px 0 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.06); color:#fff; font-family:inherit; font-size:15px; }
+  .box textarea { resize: vertical; min-height: 80px; }
   .box select option { background:#1a102b; color:#fff; }
-  .box label { font-size:12px; color:#e0aaff; display:block; margin-top:4px; }
-  .btn-main { width:100%; padding:11px; border:none; border-radius:12px; background:linear-gradient(45deg,#ff758f,#9d4edd); color:#fff; font-weight:700; cursor:pointer; }
+  .box label { font-size:14px; color:#e0aaff; display:block; margin-top:8px; font-weight:600; }
+  .btn-main { width:100%; padding:13px; border:none; border-radius:12px; background:linear-gradient(45deg,#ff758f,#9d4edd); color:#fff; font-weight:700; cursor:pointer; font-size:15px; }
   .row { display:flex; gap:8px; margin-bottom:12px; }
   .row button { flex:1; padding:8px; border-radius:10px; border:none; background:rgba(255,255,255,0.1); color:#fff; cursor:pointer; }
   .row button.active { background:#e0aaff; color:#110820; font-weight:700; }
 
-  .social-icons { display:flex; gap:8px; margin-bottom:12px; }
-  .social-icons button { flex:1; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.06); color:#fff; cursor:pointer; font-size:12px; }
+  .social-icons { display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
+  .social-icons button { flex:1; min-width:80px; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.06); color:#fff; cursor:pointer; font-size:12px; }
   .social-icons button.active { background:linear-gradient(45deg,#ff758f,#9d4edd); border-color:transparent; font-weight:700; }
 
   .bg-styles { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
@@ -121,7 +208,7 @@
   .bg-styles button.active { background:linear-gradient(45deg,#ff758f,#9d4edd); border-color:transparent; font-weight:700; }
 
   .color-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
-  .color-row button { width:32px; height:32px; border-radius:50%; border:2px solid rgba(255,255,255,0.3); cursor:pointer; }
+  .color-row button { width:36px; height:36px; border-radius:50%; border:2px solid rgba(255,255,255,0.3); cursor:pointer; }
   .color-row button.active { border-color:#fff; box-shadow:0 0 10px rgba(255,255,255,0.6); }
 
   .back-btn { display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); color:#fff; padding:8px 16px; border-radius:20px; cursor:pointer; font-size:13px; margin-bottom:16px; }
@@ -131,22 +218,26 @@
   .admin-section.active { display:block; }
 
   .admin-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
-  .admin-header h2 { color:#e0aaff; font-size:1.1rem; }
+  .admin-header h2 { color:#e0aaff; font-size:1.15rem; }
 
   .item-row { display:flex; align-items:center; gap:10px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:10px; margin-bottom:10px; }
   .item-row img { width:44px; height:44px; border-radius:10px; object-fit:cover; }
-  .item-row .info { flex:1; font-size:13px; }
+  .item-row .info { flex:1; font-size:14px; }
   .item-row .info b { display:block; }
   .item-row .info small { opacity:.7; font-size:11px; }
   .item-row .del-btn { background:#e63946; color:#fff; border:none; width:28px; height:28px; border-radius:50%; cursor:pointer; }
 
-  .add-btn { width:100%; padding:11px; border:none; border-radius:12px; background:linear-gradient(45deg,#06d6a0,#118ab2); color:#fff; font-weight:700; cursor:pointer; margin-bottom:16px; }
+  .add-btn { width:100%; padding:13px; border:none; border-radius:12px; background:linear-gradient(45deg,#06d6a0,#118ab2); color:#fff; font-weight:700; cursor:pointer; margin-bottom:16px; font-size:15px; }
 
   .preview-img {
-    width: 80px; height: 80px; border-radius: 50%; object-fit: cover;
-    border: 2px solid #ff758f; margin: 0 auto 10px; display: block;
+    width: 90px; height: 90px; border-radius: 50%; object-fit: cover;
+    border: 3px solid #ff758f; margin: 0 auto 14px; display: block;
     background: #0e0918;
   }
+
+  .frame-styles { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:14px; }
+  .frame-styles button { padding:10px 4px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.06); color:#fff; cursor:pointer; font-size:11px; }
+  .frame-styles button.active { background:linear-gradient(45deg,#ff758f,#9d4edd); border-color:transparent; font-weight:700; }
 </style>
 </head>
 <body>
@@ -164,9 +255,10 @@
   <div id="mainView">
     <section id="contact" class="tab active">
       <div class="profile">
-        <div class="avatar-wrap">
+        <div class="avatar-wrap style-glow" id="avatarWrap">
           <div class="avatar-glow"></div>
           <div class="avatar-ring"></div>
+          <div class="avatar-ring2" style="display:none"></div>
           <img class="avatar" id="profileAvatar" src="https://raw.githubusercontent.com/farzadkhdr/nare-design-/main/7260445D-B22B-4AB3-ABEA-85E97D5631BF.jpeg">
         </div>
         <h1 id="profileName">Nare Design</h1>
@@ -184,7 +276,6 @@
   <!-- ===== بەشی ئەدمین ===== -->
   <div id="adminView" style="display:none">
 
-    <!-- لیستی لینکەکان -->
     <div id="adminLinks" class="admin-section active">
       <div class="admin-header">
         <h2>📱 لیستی لینکەکان</h2>
@@ -194,7 +285,6 @@
       <div id="adminLinksList"></div>
     </div>
 
-    <!-- لیستی کارەکان -->
     <div id="adminWorks" class="admin-section">
       <div class="admin-header">
         <h2>🖼️ لیستی کارەکان</h2>
@@ -204,7 +294,6 @@
       <div id="adminWorksList"></div>
     </div>
 
-    <!-- ڕێکخستنی پرۆفایل -->
     <div id="adminProfile" class="admin-section">
       <div class="admin-header">
         <h2>⚙️ ڕێکخستنی پرۆفایل</h2>
@@ -258,6 +347,9 @@
       <label>ڕەنگی وەسف</label>
       <div class="color-row" id="pBioColorRow"></div>
 
+      <label>شێوەی چوارچێوەی وێنەی پرۆفایل</label>
+      <div class="frame-styles" id="frameStylesRow"></div>
+
       <label>وێنەی باکگراوندی گشتی</label>
       <input type="file" id="pBg" accept="image/*">
 
@@ -279,7 +371,6 @@
   <button onclick="adminNavTab('adminProfile',this)">⚙️ پرۆفایل</button>
 </nav>
 
-<!-- مۆداڵی چوونە ژوورەوە -->
 <div class="modal" id="loginModal">
   <div class="box">
     <h3 style="margin-bottom:10px;">پاسۆردی ئەدمین</h3>
@@ -289,7 +380,6 @@
   </div>
 </div>
 
-<!-- مۆداڵی فۆرمی لینک -->
 <div class="modal" id="linkFormModal">
   <div class="box">
     <h3 style="margin-bottom:10px;">زیادکردنی لینک</h3>
@@ -328,7 +418,6 @@
   </div>
 </div>
 
-<!-- مۆداڵی فۆرمی کار -->
 <div class="modal" id="workFormModal">
   <div class="box">
     <h3 style="margin-bottom:10px;">زیادکردنی کار</h3>
@@ -358,6 +447,7 @@ let selectedBg = 'glass';
 let selectedSocial = 'instagram';
 let pNameColor = '#ffffff';
 let pBioColor = '#e0aaff';
+let selectedFrame = 'glow';
 
 const BG_STYLES = {
   glass: { bg:'rgba(255,255,255,0.09)', border:'1px solid rgba(255,255,255,0.15)', radius:'16px' },
@@ -366,6 +456,17 @@ const BG_STYLES = {
   outline: { bg:'transparent', border:'2px solid #ff758f', radius:'16px' },
   rounded: { bg:'rgba(255,255,255,0.12)', border:'1px solid rgba(255,255,255,0.25)', radius:'30px' },
   dark: { bg:'rgba(0,0,0,0.5)', border:'1px solid rgba(255,255,255,0.1)', radius:'12px' }
+};
+
+const FRAMES = {
+  glow: 'گەردەلول',
+  fire: 'ئاگر',
+  water: 'ئاو',
+  nature: 'سروشت',
+  gold: 'زێڕ',
+  soft: 'نەرم',
+  double: 'دوو بازنە',
+  star: 'پڕشنگدار'
 };
 
 function buildColorRow(rowId, selected) {
@@ -391,10 +492,28 @@ function pickBg(k, btn) {
   btn.classList.add('active');
 }
 
+function buildFrameStyles() {
+  const row = document.getElementById('frameStylesRow');
+  row.innerHTML = Object.keys(FRAMES).map(k => `<button class="${k===selectedFrame?'active':''}" onclick="pickFrame('${k}',this)">${FRAMES[k]}</button>`).join('');
+}
+function pickFrame(k, btn) {
+  selectedFrame = k;
+  btn.parentNode.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFramePreview(k);
+}
+function applyFramePreview(k) {
+  const wrap = document.getElementById('avatarWrap');
+  wrap.className = 'avatar-wrap style-' + k;
+  const ring2 = wrap.querySelector('.avatar-ring2');
+  ring2.style.display = k === 'double' ? 'block' : 'none';
+}
+
 buildColorRow('lColorRow', selectedColor);
 buildColorRow('pNameColorRow', pNameColor);
 buildColorRow('pBioColorRow', pBioColor);
 buildBgStyles();
+buildFrameStyles();
 
 function setSocial(s, btn) {
   selectedSocial = s;
@@ -522,6 +641,7 @@ async function saveProfile() {
     nameColor: pNameColor,
     bioFont: pBioFont.value,
     bioColor: pBioColor,
+    frame: selectedFrame,
     avatar: null,
     bg: null
   };
@@ -547,8 +667,11 @@ function loadProfileIntoForm() {
     pBioFont.value = p.bioFont || 'Vazirmatn';
     pNameColor = p.nameColor || '#ffffff';
     pBioColor = p.bioColor || '#e0aaff';
+    selectedFrame = p.frame || 'glow';
     buildColorRow('pNameColorRow', pNameColor);
     buildColorRow('pBioColorRow', pBioColor);
+    buildFrameStyles();
+    applyFramePreview(selectedFrame);
     if (p.avatar) document.getElementById('prevAvatar').src = p.avatar;
   });
 }
@@ -571,6 +694,9 @@ async function load() {
     if (profile.bg) {
       document.getElementById('bgLayer').style.background = `url('${profile.bg}') center center / cover no-repeat`;
     }
+    const f = profile.frame || 'glow';
+    selectedFrame = f;
+    applyFramePreview(f);
   }
 
   linksList.innerHTML = links ? Object.entries(links).map(([k, v]) => `
