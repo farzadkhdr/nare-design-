@@ -7,9 +7,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&family=Noto+Kufi+Arabic:wght@400;700&family=Cairo:wght@400;700&family=Tajawal:wght@400;700&family=Amiri:wght@400;700&family=Changa:wght@400;700&family=El+Messiri:wght@400;700&family=Reem+Kufi:wght@400;700&family=Lalezar&family=Markazi+Text:wght@400;700&family=Almarai:wght@400;700&display=swap" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; font-family:'Vazirmatn',sans-serif; }
-  body { background:#0e0918; color:#fff; min-height:100vh; padding-bottom:80px; }
+  html, body { height:100%; }
+  body { background:#0e0918; color:#fff; min-height:100vh; padding-bottom:80px; overflow-x:hidden; }
   
-  .bg { position:fixed; inset:0; background:url('https://raw.githubusercontent.com/farzadkhdr/nare-design-/main/7260445D-B22B-4AB3-ABEA-85E97D5631BF.jpeg') center/cover; filter:blur(10px) brightness(0.3); z-index:-1; }
+  /* باکگراوندی وێنە - fixed بۆ ئەوەی لەگەڵ سکڕۆڵ ناجوڵێت */
+  .bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: url('https://raw.githubusercontent.com/farzadkhdr/nare-design-/main/7260445D-B22B-4AB3-ABEA-85E97D5631BF.jpeg') center center / cover no-repeat;
+    filter: blur(10px) brightness(0.3);
+    z-index: -1;
+    will-change: transform;
+    pointer-events: none;
+  }
   
   header { display:flex; justify-content:space-between; align-items:center; padding:14px 18px; background:rgba(0,0,0,0.35); backdrop-filter:blur(10px); position:sticky; top:0; z-index:10; }
   .btn-top { background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.2); color:#fff; padding:6px 14px; border-radius:20px; cursor:pointer; font-size:13px; }
@@ -65,15 +77,12 @@
   .color-row button { width:32px; height:32px; border-radius:50%; border:2px solid rgba(255,255,255,0.3); cursor:pointer; }
   .color-row button.active { border-color:#fff; box-shadow:0 0 10px rgba(255,255,255,0.6); }
 
-  /* ئەدمین: لیستی جیا */
   .admin-list { display:none; }
   body.admin .admin-list { display:block; }
 
-  /* دوگمەی گەڕانەوە */
   .back-btn { display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); color:#fff; padding:8px 16px; border-radius:20px; cursor:pointer; font-size:13px; margin-bottom:16px; }
   .back-btn:hover { background:rgba(255,255,255,0.2); }
 
-  /* بەشی ئەدمین */
   .admin-section { display:none; }
   .admin-section.active { display:block; }
 
@@ -101,7 +110,7 @@
 
 <div class="wrap">
 
-  <!-- ===== بەشی سەرەکی (بۆ هەمووان) ===== -->
+  <!-- ===== بەشی سەرەکی ===== -->
   <div id="mainView">
     <section id="contact" class="tab active">
       <div class="profile">
@@ -118,10 +127,9 @@
     </section>
   </div>
 
-  <!-- ===== بەشی ئەدمین (تەنها بۆ خۆت) ===== -->
+  <!-- ===== بەشی ئەدمین ===== -->
   <div id="adminView" style="display:none">
 
-    <!-- لیستی لینکەکان -->
     <div id="adminLinks" class="admin-section active">
       <div class="admin-header">
         <h2>📱 لیستی لینکەکان</h2>
@@ -131,7 +139,6 @@
       <div id="adminLinksList"></div>
     </div>
 
-    <!-- لیستی کارەکان -->
     <div id="adminWorks" class="admin-section">
       <div class="admin-header">
         <h2>🖼️ لیستی کارەکان</h2>
@@ -150,7 +157,6 @@
   <button onclick="showTab('works',this)">🖼️ نمونەی کارەکان</button>
 </nav>
 
-<!-- ناڤیگەیشنی ئەدمین (لە خوارەوە) -->
 <nav id="adminNav" style="display:none">
   <button class="active" onclick="adminNavTab('adminLinks',this)">📱 لینکەکان</button>
   <button onclick="adminNavTab('adminWorks',this)">🖼️ کارەکان</button>
@@ -271,7 +277,6 @@ function setSocial(s, btn) {
   btn.classList.add('active');
 }
 
-// ===== ناڤیگەیشنی سەرەکی =====
 const showTab = (id, btn) => {
   document.querySelectorAll('#mainView .tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('#mainNav button').forEach(b => b.classList.remove('active'));
@@ -279,7 +284,6 @@ const showTab = (id, btn) => {
   btn.classList.add('active');
 };
 
-// ===== ناڤیگەیشنی ئەدمین =====
 function adminNavTab(id, btn) {
   document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
@@ -287,7 +291,6 @@ function adminNavTab(id, btn) {
   btn.classList.add('active');
 }
 
-// ===== گەڕانەوە بۆ سەرەکی =====
 function goMain() {
   document.getElementById('adminView').style.display = 'none';
   document.getElementById('mainView').style.display = 'block';
@@ -383,7 +386,6 @@ async function load() {
     fetch(`${DB}/works.json`).then(r => r.json())
   ]);
 
-  // لیستی سەرەکی (بۆ هەمووان)
   linksList.innerHTML = links ? Object.entries(links).map(([k, v]) => `
     <div style="position:relative">
       <a class="link-card" href="${v.url}" target="_blank" style="${getLinkStyle(v.bg)}">
@@ -399,7 +401,6 @@ async function load() {
       <div><b>${v.title}</b>${v.price ? `<div class="price">${v.price}</div>` : ''}</div>
     </div>`).join('') : '<p style="grid-column:1/-1;text-align:center;opacity:.6">هیچ کارێک نییە</p>';
 
-  // لیستی ئەدمین - لینکەکان (جیا)
   adminLinksList.innerHTML = links ? Object.entries(links).map(([k, v]) => `
     <div class="item-row">
       <img src="${v.icon}">
@@ -410,7 +411,6 @@ async function load() {
       <button class="del-btn" onclick="del('links','${k}')">✕</button>
     </div>`).join('') : '<p style="text-align:center;opacity:.6">هیچ لینکێک نییە</p>';
 
-  // لیستی ئەدمین - کارەکان (جیا)
   adminWorksList.innerHTML = works ? Object.entries(works).reverse().map(([k, v]) => `
     <div class="item-row">
       <img src="${v.image}">
