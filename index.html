@@ -4,19 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Nare Design</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&family=Noto+Kufi+Arabic:wght@400;700&family=Cairo:wght@400;700&family=Tajawal:wght@400;700&family=Amiri:wght@400;700&family=Changa:wght@400;700&family=El+Messiri:wght@400;700&family=Reem+Kufi:wght@400;700&family=Lalezar&family=Markazi+Text:wght@400;700&family=Almarai:wght@400;700&display=swap" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; font-family:'Vazirmatn',sans-serif; }
   body { background:#0e0918; color:#fff; min-height:100vh; padding-bottom:80px; }
   
-  /* باکگراوند بە وێنەی لۆگۆ */
   .bg { position:fixed; inset:0; background:url('https://raw.githubusercontent.com/farzadkhdr/nare-design-/main/7260445D-B22B-4AB3-ABEA-85E97D5631BF.jpeg') center/cover; filter:blur(10px) brightness(0.3); z-index:-1; }
   
-  /* سەرەوە */
   header { display:flex; justify-content:space-between; align-items:center; padding:14px 18px; background:rgba(0,0,0,0.35); backdrop-filter:blur(10px); position:sticky; top:0; z-index:10; }
   .btn-top { background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.2); color:#fff; padding:6px 14px; border-radius:20px; cursor:pointer; font-size:13px; }
   
-  /* کۆنتێنەر و پرۆفایل */
   .wrap { max-width:460px; margin:auto; padding:20px 16px; }
   .tab { display:none; animation:fade .35s ease; }
   .tab.active { display:block; }
@@ -27,37 +24,50 @@
   .profile h1 { font-size:1.45rem; margin-top:10px; }
   .profile p { font-size:0.88rem; color:#e0aaff; }
 
-  /* لینکەکان */
   .link-card { display:flex; align-items:center; gap:12px; background:rgba(255,255,255,0.09); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.15); padding:10px 14px; border-radius:16px; color:#fff; text-decoration:none; margin-bottom:12px; position:relative; transition:.25s; }
   .link-card:hover { transform:translateY(-2px); border-color:#ff758f; }
   .link-card img { width:40px; height:40px; border-radius:10px; object-fit:cover; }
   .link-card span { flex:1; font-weight:700; }
+  .link-card .txt { flex:1; }
 
-  /* نمونەی کارەکان */
   .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
   .work { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.14); border-radius:16px; overflow:hidden; position:relative; text-align:center; }
   .work img { width:100%; height:155px; object-fit:cover; cursor:pointer; display:block; }
   .work div { padding:8px; font-size:13px; }
   .price { color:#ffd166; font-weight:700; font-size:12px; }
 
-  /* دوگمەی سڕینەوە (تەنها بۆ ئەدمین) */
   .del { display:none; position:absolute; top:6px; left:6px; background:#e63946; color:#fff; border:none; width:24px; height:24px; border-radius:50%; cursor:pointer; z-index:5; }
   body.admin .del { display:block; }
 
-  /* مێنۆی خوارەوە */
   nav { position:fixed; bottom:12px; left:50%; transform:translateX(-50%); width:92%; max-width:420px; background:rgba(18,11,30,0.9); backdrop-filter:blur(15px); border:1px solid rgba(255,255,255,0.18); border-radius:24px; display:flex; padding:6px; z-index:20; }
   nav button { flex:1; background:none; border:none; color:#c8b6ff; padding:8px; border-radius:18px; font-size:13px; cursor:pointer; }
   nav button.active { background:linear-gradient(45deg,#ff758f,#9d4edd); color:#fff; font-weight:700; }
 
-  /* مۆداڵ */
   .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:50; justify-content:center; align-items:center; padding:16px; }
   .modal.open { display:flex; }
-  .box { background:#1a102b; border:1px solid rgba(255,255,255,0.2); border-radius:20px; width:100%; max-width:380px; padding:18px; }
-  .box input { width:100%; padding:10px; margin:6px 0 12px; border-radius:12px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.06); color:#fff; }
+  .box { background:#1a102b; border:1px solid rgba(255,255,255,0.2); border-radius:20px; width:100%; max-width:400px; padding:18px; max-height:90vh; overflow-y:auto; }
+  .box input, .box select { width:100%; padding:10px; margin:6px 0 12px; border-radius:12px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.06); color:#fff; }
+  .box select option { background:#1a102b; color:#fff; }
+  .box label { font-size:12px; color:#e0aaff; display:block; margin-top:4px; }
   .btn-main { width:100%; padding:11px; border:none; border-radius:12px; background:linear-gradient(45deg,#ff758f,#9d4edd); color:#fff; font-weight:700; cursor:pointer; }
   .row { display:flex; gap:8px; margin-bottom:12px; }
   .row button { flex:1; padding:8px; border-radius:10px; border:none; background:rgba(255,255,255,0.1); color:#fff; cursor:pointer; }
   .row button.active { background:#e0aaff; color:#110820; font-weight:700; }
+
+  /* ئایکۆنی سۆشیال میدیا */
+  .social-icons { display:flex; gap:10px; margin-bottom:12px; }
+  .social-icons button { flex:1; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.06); color:#fff; cursor:pointer; font-size:13px; }
+  .social-icons button.active { background:linear-gradient(45deg,#ff758f,#9d4edd); border-color:transparent; font-weight:700; }
+
+  /* شێوەی باکگراوند */
+  .bg-styles { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .bg-styles button { padding:10px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.06); color:#fff; cursor:pointer; font-size:12px; }
+  .bg-styles button.active { background:linear-gradient(45deg,#ff758f,#9d4edd); border-color:transparent; font-weight:700; }
+
+  /* پیشاندانی ڕەنگ */
+  .color-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .color-row button { width:34px; height:34px; border-radius:50%; border:2px solid rgba(255,255,255,0.3); cursor:pointer; }
+  .color-row button.active { border-color:#fff; box-shadow:0 0 10px rgba(255,255,255,0.6); }
 </style>
 </head>
 <body>
@@ -70,7 +80,6 @@
 </header>
 
 <div class="wrap">
-  <!-- پەیوەندی -->
   <section id="contact" class="tab active">
     <div class="profile">
       <img class="avatar" src="https://raw.githubusercontent.com/farzadkhdr/nare-design-/main/7260445D-B22B-4AB3-ABEA-85E97D5631BF.jpeg">
@@ -80,7 +89,6 @@
     <div id="linksList"></div>
   </section>
 
-  <!-- نمونەی کارەکان -->
   <section id="works" class="tab">
     <h2 style="text-align:center; margin-bottom:16px; color:#e0aaff;">نمونەی کارەکانمان 🎨</h2>
     <div class="grid" id="worksList"></div>
@@ -110,17 +118,49 @@
       <button onclick="adminTab('wForm',this)">+ کار</button>
     </div>
 
+    <!-- فۆرمی لینک -->
     <div id="lForm">
-      <input id="lTitle" placeholder="ناوی هەژمار (بۆ نموونە: Instagram)">
-      <input id="lUrl" placeholder="لینکی هەژمار (https://...)">
+      <div class="social-icons">
+        <button class="active" onclick="setSocial('instagram',this)">📷 Instagram</button>
+        <button onclick="setSocial('tiktok',this)">🎵 TikTok</button>
+        <button onclick="setSocial('snapchat',this)">👻 Snapchat</button>
+        <button onclick="setSocial('whatsapp',this)">💬 WhatsApp</button>
+      </div>
+      <label>ناوی هەژمار / تایتڵ</label>
+      <input id="lTitle" placeholder="بۆ نموونە: Nare Design">
+      <label>فۆنتی نووسین</label>
+      <select id="lFont">
+        <option value="Vazirmatn">Vazirmatn</option>
+        <option value="Noto Kufi Arabic">Noto Kufi Arabic</option>
+        <option value="Cairo">Cairo</option>
+        <option value="Tajawal">Tajawal</option>
+        <option value="Amiri">Amiri</option>
+        <option value="Changa">Changa</option>
+        <option value="El Messiri">El Messiri</option>
+        <option value="Reem Kufi">Reem Kufi</option>
+        <option value="Lalezar">Lalezar</option>
+        <option value="Markazi Text">Markazi Text</option>
+        <option value="Almarai">Almarai</option>
+      </select>
+      <label>ڕەنگی نووسین</label>
+      <div class="color-row" id="lColorRow"></div>
+      <label>وێنەی ئایکۆن</label>
       <input type="file" id="lIcon" accept="image/*">
+      <label>لینکی هەژمار</label>
+      <input id="lUrl" placeholder="https://...">
+      <label>شێوەی باکگراوندی لینک</label>
+      <div class="bg-styles" id="lBgRow"></div>
       <button class="btn-main" onclick="addLink()">زیادکردنی لینک</button>
     </div>
 
+    <!-- فۆرمی کار -->
     <div id="wForm" style="display:none">
+      <label>وێنەی کار</label>
       <input type="file" id="wImg" accept="image/*">
+      <label>ناوی بابەت</label>
       <input id="wTitle" placeholder="تایتڵی کارەکە">
-      <input id="wPrice" placeholder="نرخ (ئارەزوومەندانە)">
+      <label>نرخ (ئارەزوومەندانە)</label>
+      <input id="wPrice" placeholder="نرخ">
       <button class="btn-main" onclick="addWork()">زیادکردنی کار</button>
     </div>
 
@@ -128,7 +168,6 @@
   </div>
 </div>
 
-<!-- پیشاندانی وێنە -->
 <div class="modal" id="imgModal" onclick="closeM('imgModal')">
   <img id="bigImg" style="max-width:100%; max-height:85vh; border-radius:14px;">
 </div>
@@ -137,6 +176,52 @@
 const DB = "https://nare-design-default-rtdb.firebaseio.com";
 const LOGO = "https://raw.githubusercontent.com/farzadkhdr/nare-design-/main/7260445D-B22B-4AB3-ABEA-85E97D5631BF.jpeg";
 let isAdmin = false;
+
+// ڕەنگەکان
+const COLORS = ['#ffffff','#ff758f','#9d4edd','#ffd166','#06d6a0','#118ab2','#e63946','#f4a261','#2a9d8f','#e9c46a'];
+let selectedColor = '#ffffff';
+let selectedBg = 'glass';
+let selectedSocial = 'instagram';
+
+const BG_STYLES = {
+  glass: { bg:'rgba(255,255,255,0.09)', border:'1px solid rgba(255,255,255,0.15)', radius:'16px' },
+  solid: { bg:'#1a102b', border:'1px solid rgba(255,255,255,0.2)', radius:'16px' },
+  gradient: { bg:'linear-gradient(45deg,#ff758f,#9d4edd)', border:'none', radius:'16px' },
+  outline: { bg:'transparent', border:'2px solid #ff758f', radius:'16px' },
+  rounded: { bg:'rgba(255,255,255,0.12)', border:'1px solid rgba(255,255,255,0.25)', radius:'30px' },
+  dark: { bg:'rgba(0,0,0,0.5)', border:'1px solid rgba(255,255,255,0.1)', radius:'12px' }
+};
+
+// دروستکردنی ڕەنگەکان
+function buildColors() {
+  const row = document.getElementById('lColorRow');
+  row.innerHTML = COLORS.map(c => `<button style="background:${c}" class="${c===selectedColor?'active':''}" onclick="pickColor('${c}',this)"></button>`).join('');
+}
+function pickColor(c, btn) {
+  selectedColor = c;
+  btn.parentNode.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// دروستکردنی شێوەکان
+function buildBgStyles() {
+  const row = document.getElementById('lBgRow');
+  const names = { glass:'شووشە', solid:'ڕەش', gradient:'گرادیانت', outline:'چوارچێوە', rounded:'خڕ', dark:'تاریک' };
+  row.innerHTML = Object.keys(BG_STYLES).map(k => `<button class="${k===selectedBg?'active':''}" onclick="pickBg('${k}',this)">${names[k]}</button>`).join('');
+}
+function pickBg(k, btn) {
+  selectedBg = k;
+  btn.parentNode.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+buildColors();
+buildBgStyles();
+
+function setSocial(s, btn) {
+  selectedSocial = s;
+  btn.parentNode.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
 
 const showTab = (id, btn) => {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -186,7 +271,16 @@ const toBase64 = (file, max = 550) => new Promise(res => {
 async function addLink() {
   if (!lTitle.value || !lUrl.value) return alert("ناو و لینک بنووسە");
   const icon = lIcon.files[0] ? await toBase64(lIcon.files[0], 150) : LOGO;
-  await fetch(`${DB}/links.json`, { method:'POST', body:JSON.stringify({ title:lTitle.value, url:lUrl.value, icon }) });
+  const data = {
+    title: lTitle.value,
+    url: lUrl.value,
+    icon,
+    font: document.getElementById('lFont').value,
+    color: selectedColor,
+    bg: selectedBg,
+    social: selectedSocial
+  };
+  await fetch(`${DB}/links.json`, { method:'POST', body:JSON.stringify(data) });
   lTitle.value = lUrl.value = lIcon.value = "";
   load();
 }
@@ -205,6 +299,11 @@ async function del(type, key) {
   load();
 }
 
+function getLinkStyle(bgKey) {
+  const s = BG_STYLES[bgKey] || BG_STYLES.glass;
+  return `background:${s.bg}; border:${s.border}; border-radius:${s.radius};`;
+}
+
 async function load() {
   const [links, works] = await Promise.all([
     fetch(`${DB}/links.json`).then(r => r.json()),
@@ -214,8 +313,10 @@ async function load() {
   linksList.innerHTML = links ? Object.entries(links).map(([k, v]) => `
     <div style="position:relative">
       <button class="del" onclick="del('links','${k}')">✕</button>
-      <a class="link-card" href="${v.url}" target="_blank">
-        <img src="${v.icon}"><span>${v.title}</span><b>←</b>
+      <a class="link-card" href="${v.url}" target="_blank" style="${getLinkStyle(v.bg)}">
+        <img src="${v.icon}">
+        <span class="txt" style="font-family:'${v.font || 'Vazirmatn'}',sans-serif; color:${v.color || '#fff'}">${v.title}</span>
+        <b style="color:${v.color || '#fff'}">←</b>
       </a>
     </div>`).join('') : '<p style="text-align:center;opacity:.6">هیچ لینکێک نییە</p>';
 
